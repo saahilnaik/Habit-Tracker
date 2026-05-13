@@ -1,0 +1,41 @@
+<h2>How should we architect the app?</h2>
+<p class="subtitle">Three approaches — pick the one that fits your goals best</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>React + useState + localStorage (Recommended)</h3>
+      <p>Pure React hooks — useHabits, useStreaks, useCalendar custom hooks handle each domain. State is saved to localStorage on every change. No external libraries beyond React itself.</p>
+      <ul style="margin-top:8px;padding-left:16px;color:var(--text-muted)">
+        <li>✅ Minimal dependencies</li>
+        <li>✅ Easiest to understand and extend</li>
+        <li>⚠️ Prop-drilling if component tree gets deep (manageable here)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>React + Zustand + localStorage</h3>
+      <p>Zustand as a lightweight global store. One store holds all habit data, streaks, and settings. Persisted to localStorage automatically via zustand/middleware. No prop-drilling.</p>
+      <ul style="margin-top:8px;padding-left:16px;color:var(--text-muted)">
+        <li>✅ Clean state management across all components</li>
+        <li>✅ Easy to add features without restructuring</li>
+        <li>⚠️ One extra dependency (Zustand is tiny: ~1kb)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>React + useReducer + Context</h3>
+      <p>A Redux-like pattern built into React. Single reducer manages all habit state. Context provides it app-wide. No third-party state library.</p>
+      <ul style="margin-top:8px;padding-left:16px;color:var(--text-muted)">
+        <li>✅ No external libraries</li>
+        <li>⚠️ More boilerplate than A or B</li>
+        <li>⚠️ Context re-renders can cause performance issues if not careful</li>
+      </ul>
+    </div>
+  </div>
+</div>

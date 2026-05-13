@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habit Tracker Mockup</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111;
+    color: #ccc;
+    font-family: 'Courier New', Courier, monospace;
+    padding: 24px;
+    min-height: 100vh;
+  }
+  h2 { color: #eee; font-size: 15px; margin-bottom: 4px; font-weight: normal; }
+  .subtitle { color: #666; font-size: 12px; margin-bottom: 20px; }
+
+  .app-wrapper {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .app {
+    background: #0d0d0d;
+    border: 1px solid #1e1e2e;
+    border-radius: 8px;
+    padding: 20px;
+    width: 420px;
+    font-size: 13px;
+  }
+
+  /* Header */
+  .header-line { color: #00e5ff; margin-bottom: 2px; }
+  .header-line span.bracket { color: #7c4dff; }
+  .header-line span.hash { color: #555; }
+  .comment { color: #444; margin-bottom: 2px; font-style: italic; }
+
+  /* Date bar */
+  .date-bar { margin: 12px 0 4px; color: #eee; font-size: 13px; }
+  .streak-bar { color: #555; margin-bottom: 14px; font-size: 12px; }
+  .streak-bar span.fire { color: #ff6b35; }
+  .streak-bar span.shield { color: #00e5ff; }
+
+  /* Weekly calendar */
+  .calendar { margin-bottom: 16px; }
+  .cal-days { display: flex; gap: 6px; justify-content: space-between; color: #555; font-size: 11px; margin-bottom: 4px; text-align: center; }
+  .cal-days span { width: 42px; }
+  .cal-nums { display: flex; gap: 6px; justify-content: space-between; font-size: 11px; color: #888; text-align: center; margin-bottom: 6px; align-items: center; }
+  .cal-nums .nav { color: #555; cursor: pointer; }
+  .cal-nums span { width: 42px; }
+  .cal-nums span.today { color: #00e5ff; background: #0a2030; border-radius: 4px; padding: 1px 0; }
+  .cal-squares { display: flex; gap: 6px; justify-content: space-between; }
+  .cal-sq { width: 42px; height: 16px; border-radius: 3px; background: #1a1a2e; }
+  .cal-sq.full { background: #00e5ff; opacity: 0.85; }
+  .cal-sq.partial { background: #7c4dff; opacity: 0.7; }
+  .cal-sq.future { background: #1a1a2e; }
+
+  /* Group header */
+  .group-header { color: #00e5ff; margin: 14px 0 8px; display: flex; justify-content: space-between; font-size: 13px; }
+  .group-header span.count { color: #555; }
+  hr { border: none; border-top: 1px solid #1e1e2e; margin: 8px 0; }
+
+  /* Habit row */
+  .habit { display: flex; justify-content: space-between; align-items: center; margin: 5px 0; color: #555; }
+  .habit.done { color: #00e5ff; }
+  .habit .left { display: flex; align-items: center; gap: 8px; }
+  .habit .cb { color: #444; width: 20px; }
+  .habit.done .cb { color: #00e5ff; }
+  .habit .streak { font-size: 12px; }
+  .habit .streak.hot { color: #ff6b35; }
+  .habit .streak.cold { color: #333; }
+
+  /* Progress */
+  .progress-wrap { margin-top: 16px; }
+  .progress-bar-bg { background: #1a1a2e; height: 8px; border-radius: 4px; position: relative; }
+  .progress-bar-fill { background: #7c4dff; height: 8px; border-radius: 4px; width: 53%; }
+  .progress-goal-line { position: absolute; left: 60%; top: -3px; height: 14px; width: 2px; background: #00e5ff; border-radius: 1px; }
+  .progress-label { display: flex; justify-content: space-between; color: #555; font-size: 11px; margin-top: 4px; }
+  .progress-label span.pct { color: #aaa; }
+
+  /* Footer */
+  .footer { display: flex; justify-content: space-between; color: #555; font-size: 11px; margin-top: 14px; }
+  .footer .done-mark { color: #00e5ff; }
+
+  /* Notes panel */
+  .notes {
+    flex: 1;
+    min-width: 220px;
+    font-size: 12px;
+    color: #888;
+  }
+  .notes h3 { color: #00e5ff; margin-bottom: 12px; font-size: 13px; font-weight: normal; }
+  .note-item { margin-bottom: 10px; }
+  .note-item strong { color: #aaa; display: block; margin-bottom: 2px; }
+  .note-item span { color: #666; font-size: 11px; }
+  .tag { background: #0a1a2a; border: 1px solid #00e5ff33; color: #00e5ff; border-radius: 3px; padding: 1px 6px; font-size: 10px; display: inline-block; margin-top: 4px; }
+  .tag.purple { background: #120a2a; border-color: #7c4dff44; color: #7c4dff; }
+</style>
+</head>
+<body>
+
+<h2>Full App Mockup — Cyan / Synthwave Theme</h2>
+<p class="subtitle">Click on the mockup to select it, or give feedback below</p>
+
+<div class="app-wrapper">
+  <div class="app" id="mockup" onclick="document.getElementById('mockup').classList.toggle('selected-card')" style="cursor:pointer">
+
+    <!-- Header -->
+    <div class="header-line">you<span class="bracket">[pro]</span>@habit.tracker <span class="hash">#</span> daily</div>
+    <div class="comment">// the habits have not completed themselves.</div>
+    <div class="comment">// as usual.</div>
+
+    <!-- Date & streak -->
+    <div class="date-bar">📅 Tuesday, May 13 2026</div>
+    <div class="streak-bar"><span class="fire">🔥</span> 3 days &nbsp;*&nbsp; <span class="shield">🛡</span> 1</div>
+
+    <!-- Weekly calendar -->
+    <div class="calendar">
+      <div class="cal-days">
+        <span>&lt;</span>
+        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        <span>&gt;</span>
+      </div>
+      <div class="cal-nums">
+        <span class="nav"></span>
+        <span>10</span><span>11</span><span class="today">*13</span><span>14</span><span>15</span><span>16</span><span>17</span>
+        <span class="nav"></span>
+      </div>
+      <div class="cal-squares">
+        <div class="cal-sq" style="width:16px;background:transparent"></div>
+        <div class="cal-sq full"></div>
+        <div class="cal-sq partial"></div>
+        <div class="cal-sq partial"></div>
+        <div class="cal-sq future"></div>
+        <div class="cal-sq future"></div>
+        <div class="cal-sq future"></div>
+        <div class="cal-sq future"></div>
+        <div class="cal-sq" style="width:16px;background:transparent"></div>
+      </div>
+    </div>
+
+    <!-- Morning group -->
+    <div class="group-header">🌅 Morning <span class="count">[1/3] ▼</span></div>
+    <div class="habit">
+      <div class="left"><span class="cb">[ ]</span> ⏰ Wake up early</div>
+      <div class="streak cold">🔥 0</div>
+    </div>
+    <div class="habit">
+      <div class="left"><span class="cb">[ ]</span> 🏃 Exercise / Run</div>
+      <div class="streak cold">🔥 0</div>
+    </div>
+    <div class="habit done">
+      <div class="left"><span class="cb">[✓]</span> 💧 2L water</div>
+      <div class="streak hot">🔥 16</div>
+    </div>
+
+    <hr>
+
+    <!-- Night group -->
+    <div class="group-header">🌙 Night <span class="count">[2/3] ▼</span></div>
+    <div class="habit done">
+      <div class="left"><span class="cb">[✓]</span> 📖 Read book</div>
+      <div class="streak hot">🔥 5</div>
+    </div>
+    <div class="habit done">
+      <div class="left"><span class="cb">[✓]</span> 📝 Journal</div>
+      <div class="streak hot">🔥 10</div>
+    </div>
+    <div class="habit">
+      <div class="left"><span class="cb">[ ]</span> 📋 Plan tomorrow</div>
+      <div class="streak cold">🔥 0</div>
+    </div>
+
+    <hr>
+
+    <!-- Standalone -->
+    <div class="habit done">
+      <div class="left"><span class="cb">[✓]</span> 🚫 No junk food</div>
+      <div class="streak hot">🔥 1</div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-wrap">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill"></div>
+        <div class="progress-goal-line"></div>
+      </div>
+      <div class="progress-label">
+        <span>// goal: 60%</span>
+        <span class="pct">53% [4/7]</span>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <span class="done-mark">[✓] habit.tracker</span>
+      <span>v1.0.0</span>
+    </div>
+
+  </div>
+
+  <!-- Annotations -->
+  <div class="notes">
+    <h3>// Design notes</h3>
+    <div class="note-item">
+      <strong>Calendar squares</strong>
+      <span>Cyan = fully completed day · Purple = partial · Dark = future/missed</span>
+    </div>
+    <div class="note-item">
+      <strong>Streak counter</strong>
+      <span>Orange fire icon when streak &gt; 0 · Grey when 0</span>
+    </div>
+    <div class="note-item">
+      <strong>Goal line</strong>
+      <span>Cyan vertical tick on progress bar marks your daily goal %</span>
+    </div>
+    <div class="note-item">
+      <strong>Groups</strong>
+      <span>Collapsible sections with completion count [done/total]</span>
+      <br><span class="tag">Morning</span> <span class="tag purple">Night</span>
+    </div>
+    <div class="note-item">
+      <strong>+ Add buttons</strong>
+      <span>Shown in the real app to add/edit habits and groups</span>
+    </div>
+  </div>
+</div>
+
+<script>
+// simple click-to-select for the mockup card
+</script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habit Tracker Mockup v3</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111;
+    color: #ccc;
+    font-family: 'Courier New', Courier, monospace;
+    padding: 24px;
+    min-height: 100vh;
+  }
+  h2 { color: #eee; font-size: 15px; margin-bottom: 4px; font-weight: normal; }
+  .subtitle { color: #666; font-size: 12px; margin-bottom: 20px; }
+
+  .app-wrapper { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; }
+
+  .app {
+    background: #0d0d0d;
+    border: 1px solid #1a2e1a;
+    border-radius: 8px;
+    padding: 20px;
+    width: 440px;
+    font-size: 13px;
+  }
+
+  .header-line { color: #7fff00; margin-bottom: 2px; }
+  .header-line span.bracket { color: #4a9eff; }
+  .header-line span.hash { color: #555; }
+  .comment { color: #444; margin-bottom: 2px; font-style: italic; }
+
+  .date-bar { margin: 12px 0 4px; color: #eee; font-size: 13px; }
+  .streak-bar { color: #555; margin-bottom: 14px; font-size: 12px; }
+  .streak-bar span.fire { color: #f0c040; }
+  .streak-bar span.shield { color: #7fff00; }
+
+  /* Calendar */
+  .cal-header { display: grid; grid-template-columns: 16px repeat(7, 1fr) 16px; gap: 6px; color: #555; font-size: 11px; text-align: center; margin-bottom: 4px; }
+  .cal-nums   { display: grid; grid-template-columns: 16px repeat(7, 1fr) 16px; gap: 6px; font-size: 11px; color: #888; text-align: center; margin-bottom: 6px; align-items: center; }
+  .cal-nums .nav { color: #555; }
+  .cal-nums span.today { color: #7fff00; background: #0a1a0a; border-radius: 4px; padding: 1px 0; }
+  .cal-squares { display: grid; grid-template-columns: 16px repeat(7, 1fr) 16px; gap: 6px; align-items: center; margin-bottom: 16px; }
+  .cal-sq { height: 16px; border-radius: 3px; background: #1a1a1a; }
+  .cal-sq.full    { background: #7fff00; opacity: 0.85; }
+  .cal-sq.partial { background: #f0c040; opacity: 0.8; }
+
+  /* Section headers */
+  .section-header { color: #7fff00; margin: 14px 0 8px; display: flex; justify-content: space-between; font-size: 13px; }
+  .section-header span.count { color: #555; }
+  hr { border: none; border-top: 1px solid #1a2a1a; margin: 10px 0; }
+
+  /* Habit row */
+  .habit { display: flex; justify-content: space-between; align-items: center; margin: 5px 0; color: #555; }
+  .habit.done { color: #7fff00; }
+  .habit .left { display: flex; align-items: center; gap: 8px; }
+  .habit .streak.hot  { color: #f0c040; font-size: 12px; }
+  .habit .streak.cold { color: #444;    font-size: 12px; }
+
+  /* Best streak section */
+  .best-section-header { color: #4a9eff; margin: 14px 0 8px; font-size: 13px; }
+  .best-row { display: flex; justify-content: space-between; align-items: center; margin: 5px 0; color: #555; font-size: 12px; }
+  .best-row .habit-name { color: #666; }
+  .best-row .best-val { color: #4a9eff; }
+  .best-row .best-val.zero { color: #333; }
+  .best-row .crown { color: #f0c040; margin-right: 4px; }
+
+  /* Progress */
+  .progress-wrap { margin-top: 14px; }
+  .progress-bar-bg { background: #1a2a1a; height: 8px; border-radius: 4px; position: relative; }
+  .progress-bar-fill { background: #f0c040; height: 8px; border-radius: 4px; width: 50%; }
+  .progress-goal-line { position: absolute; left: 60%; top: -3px; height: 14px; width: 2px; background: #7fff00; border-radius: 1px; }
+  .progress-label { display: flex; justify-content: space-between; color: #555; font-size: 11px; margin-top: 4px; }
+  .progress-label span.pct { color: #aaa; }
+
+  .footer { display: flex; justify-content: space-between; color: #555; font-size: 11px; margin-top: 14px; }
+  .footer .done-mark { color: #7fff00; }
+
+  /* Notes panel */
+  .notes { flex: 1; min-width: 220px; font-size: 12px; color: #888; }
+  .notes h3 { color: #7fff00; margin-bottom: 12px; font-size: 13px; font-weight: normal; }
+  .note-item { margin-bottom: 12px; }
+  .note-item strong { color: #aaa; display: block; margin-bottom: 4px; }
+  .note-item span { color: #666; font-size: 11px; line-height: 1.6; }
+  .tag { border-radius: 3px; padding: 1px 6px; font-size: 10px; display: inline-block; margin: 2px 2px 0 0; }
+  .tag.green  { background: #0a1a0a; border: 1px solid #7fff0033; color: #7fff00; }
+  .tag.yellow { background: #1a1500; border: 1px solid #f0c04044; color: #f0c040; }
+  .tag.blue   { background: #0a0f1a; border: 1px solid #4a9eff44; color: #4a9eff; }
+  .tag.grey   { background: #111;    border: 1px solid #33333355; color: #444; }
+</style>
+</head>
+<body>
+
+<h2>Mockup v3 — Best Streak Section, No Red</h2>
+<p class="subtitle">Yellow = active streak · Grey = zero · Blue = best streak record per habit</p>
+
+<div class="app-wrapper">
+  <div class="app">
+
+    <!-- Header -->
+    <div class="header-line">you<span class="bracket">[pro]</span>@habit.tracker <span class="hash">#</span> daily</div>
+    <div class="comment">// the habits have not completed themselves.</div>
+    <div class="comment">// as usual.</div>
+
+    <div class="date-bar">📅 Tuesday, May 13 2026</div>
+    <div class="streak-bar"><span class="fire">🔥</span> 3 days &nbsp;*&nbsp; <span class="shield">🛡</span> 1</div>
+
+    <!-- Calendar -->
+    <div class="cal-header">
+      <span></span>
+      <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+      <span></span>
+    </div>
+    <div class="cal-nums">
+      <span class="nav">&lt;</span>
+      <span>10</span><span>11</span><span>12</span><span class="today">*13</span><span>14</span><span>15</span><span>16</span>
+      <span class="nav">&gt;</span>
+    </div>
+    <div class="cal-squares">
+      <div></div>
+      <div class="cal-sq full"></div>
+      <div class="cal-sq partial"></div>
+      <div class="cal-sq partial"></div>
+      <div class="cal-sq partial"></div>
+      <div class="cal-sq"></div>
+      <div class="cal-sq"></div>
+      <div class="cal-sq"></div>
+      <div></div>
+    </div>
+
+    <!-- Habits -->
+    <div class="section-header">// habits <span class="count">[4/8]</span></div>
+
+    <div class="habit done"><div class="left"><span>[✓]</span> ⏰ Wake up early</div>   <div class="streak hot">🔥 5</div></div>
+    <div class="habit">     <div class="left"><span>[ ]</span> 🏃 Exercise / Run</div>    <div class="streak cold">🔥 0</div></div>
+    <div class="habit done"><div class="left"><span>[✓]</span> 📰 Read newspaper</div>  <div class="streak hot">🔥 8</div></div>
+    <div class="habit">     <div class="left"><span>[ ]</span> 📚 Study</div>             <div class="streak cold">🔥 0</div></div>
+    <div class="habit done"><div class="left"><span>[✓]</span> 💧 2L water</div>         <div class="streak hot">🔥 16</div></div>
+    <div class="habit">     <div class="left"><span>[ ]</span> 🚫 No junk food</div>     <div class="streak cold">🔥 0</div></div>
+    <div class="habit done"><div class="left"><span>[✓]</span> 📝 Journal</div>          <div class="streak hot">🔥 10</div></div>
+    <div class="habit">     <div class="left"><span>[ ]</span> 📖 Read book</div>        <div class="streak cold">🔥 0</div></div>
+
+    <hr>
+
+    <!-- Best Streaks -->
+    <div class="best-section-header">// best streaks</div>
+
+    <div class="best-row"><span class="habit-name">⏰ Wake up early</span>   <span class="best-val"><span class="crown">★</span>21 days</span></div>
+    <div class="best-row"><span class="habit-name">🏃 Exercise / Run</span>  <span class="best-val"><span class="crown">★</span>14 days</span></div>
+    <div class="best-row"><span class="habit-name">📰 Read newspaper</span>  <span class="best-val"><span class="crown">★</span>8 days</span></div>
+    <div class="best-row"><span class="habit-name">📚 Study</span>            <span class="best-val"><span class="crown">★</span>30 days</span></div>
+    <div class="best-row"><span class="habit-name">💧 2L water</span>         <span class="best-val"><span class="crown">★</span>16 days</span></div>
+    <div class="best-row"><span class="habit-name">🚫 No junk food</span>    <span class="best-val zero">★ 0 days</span></div>
+    <div class="best-row"><span class="habit-name">📝 Journal</span>          <span class="best-val"><span class="crown">★</span>10 days</span></div>
+    <div class="best-row"><span class="habit-name">📖 Read book</span>        <span class="best-val zero">★ 0 days</span></div>
+
+    <hr>
+
+    <!-- Progress -->
+    <div class="progress-wrap">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill"></div>
+        <div class="progress-goal-line"></div>
+      </div>
+      <div class="progress-label">
+        <span>// goal: 60%</span>
+        <span class="pct">50% [4/8]</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="done-mark">[✓] habit.tracker</span>
+      <span>v1.0.0</span>
+    </div>
+
+  </div>
+
+  <!-- Notes -->
+  <div class="notes">
+    <h3>// legend</h3>
+    <div class="note-item">
+      <strong>Current streak (next to habit)</strong>
+      <br><span class="tag yellow">🔥 Yellow</span> streak alive<br>
+      <span class="tag grey">🔥 Grey</span> streak at zero / not started
+    </div>
+    <div class="note-item">
+      <strong>Best streak section</strong>
+      <span>Records your all-time personal best for each habit. Resets to 0 only if you've never done it — otherwise it always holds your highest run.</span>
+      <br><br><span class="tag blue">★ Blue</span> best ever for that habit
+    </div>
+    <div class="note-item">
+      <strong>Accountability logic</strong>
+      <span>Current streak → resets to 0 if you miss a day.<br>Best streak → never goes down, shows your record.</span>
+    </div>
+    <div class="note-item">
+      <strong>Calendar</strong>
+      <br><span class="tag green">■ Green</span> full day<br>
+      <span class="tag yellow">■ Yellow</span> partial day<br>
+      <span class="tag grey">■ Dark</span> future / missed
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
