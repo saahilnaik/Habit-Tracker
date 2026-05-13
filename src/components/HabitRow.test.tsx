@@ -46,4 +46,38 @@ describe('HabitRow', () => {
     const streakEl = screen.getByText('🔥 5')
     expect(streakEl.className).toContain('streak--hot')
   })
+
+  it('applies habit-row--done class when completed', () => {
+    const { container } = render(
+      <HabitRow habit={habit} completed={true} streakData={streak} onToggle={() => {}} onEdit={() => {}} onDelete={() => {}} />
+    )
+    expect(container.firstChild as Element).toHaveClass('habit-row--done')
+  })
+
+  it('calls onEdit with full habit object when edit button hovered and clicked', () => {
+    const onEdit = vi.fn()
+    const { container } = render(
+      <HabitRow habit={habit} completed={false} streakData={streak} onToggle={() => {}} onEdit={onEdit} onDelete={() => {}} />
+    )
+    fireEvent.mouseEnter(container.firstChild as Element)
+    fireEvent.click(screen.getByText('✎'))
+    expect(onEdit).toHaveBeenCalledWith(habit)
+  })
+
+  it('calls onDelete with habit id when delete button hovered and clicked', () => {
+    const onDelete = vi.fn()
+    const { container } = render(
+      <HabitRow habit={habit} completed={false} streakData={streak} onToggle={() => {}} onEdit={() => {}} onDelete={onDelete} />
+    )
+    fireEvent.mouseEnter(container.firstChild as Element)
+    fireEvent.click(screen.getByText('✕'))
+    expect(onDelete).toHaveBeenCalledWith('h1')
+  })
+
+  it('defaults streak to 0 when streakData is undefined', () => {
+    render(
+      <HabitRow habit={habit} completed={false} streakData={undefined} onToggle={() => {}} onEdit={() => {}} onDelete={() => {}} />
+    )
+    expect(screen.getByText('🔥 0')).toBeInTheDocument()
+  })
 })
