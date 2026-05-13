@@ -69,7 +69,9 @@ export function useHabits() {
           const completedIds = existingLog.completedIds.includes(habitId)
             ? existingLog.completedIds.filter(id => id !== habitId)
             : [...existingLog.completedIds, habitId]
-          logs = prev.logs.map(l => (l.date === date ? { ...l, completedIds } : l))
+          logs = completedIds.length === 0
+            ? prev.logs.filter(l => l.date !== date)
+            : prev.logs.map(l => (l.date === date ? { ...l, completedIds } : l))
         } else {
           logs = [...prev.logs, { date, completedIds: [habitId] }]
         }
