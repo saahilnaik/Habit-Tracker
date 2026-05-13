@@ -7,6 +7,7 @@ import type { Habit, DayLog } from '../types'
 describe('Header', () => {
   it('renders the shell prompt', () => {
     render(<Header habits={[]} logs={[]} goalPercent={60} />)
+    expect(screen.getByText('you')).toBeInTheDocument()
     expect(screen.getByText('daily')).toBeInTheDocument()
   })
 
@@ -25,5 +26,16 @@ describe('Header', () => {
     const logs: DayLog[] = [{ date: today(), completedIds: ['h1'] }]
     render(<Header habits={habits} logs={logs} goalPercent={60} />)
     expect(screen.getByText(/1 days/)).toBeInTheDocument()
+  })
+
+  it('renders today\'s date', () => {
+    render(<Header habits={[]} logs={[]} goalPercent={60} />)
+    // formatDisplayDate returns "Weekday, Month DD YYYY" — just check year is present
+    expect(screen.getByText(/2026/)).toBeInTheDocument()
+  })
+
+  it('renders shield count as 0', () => {
+    render(<Header habits={[]} logs={[]} goalPercent={60} />)
+    expect(screen.getByText('0')).toBeInTheDocument()
   })
 })
