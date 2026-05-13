@@ -68,4 +68,59 @@ describe('useHabits', () => {
     const saved = JSON.parse(mockStorage['habit-tracker-state'])
     expect(saved.habits[0].name).toBe('Exercise')
   })
+
+  it('addHabit gives the habit a non-empty id and createdAt', () => {
+    const { result } = renderHook(() => useHabits())
+    act(() => { result.current.addHabit('Exercise', '🏃') })
+    expect(result.current.habits[0].id).toBeTruthy()
+    expect(result.current.habits[0].createdAt).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+  })
+
+  it('deleteHabit removes habit id from all DayLog completedIds', () => {
+    const { result } = renderHook(() => useHabits())
+    act(() => { result.current.addHabit('Exercise', '🏃') })
+    const id = result.current.habits[0].id
+    act(() => { result.current.toggleCompletion(id) })
+    act(() => { result.current.deleteHabit(id) })
+    const anyLog = result.current.logs.some(l => l.completedIds.includes(id))
+    expect(anyLog).toBe(false)
+  })
+
+  it('deleteHabit removes streak data for the habit', () => {
+    const { result } = renderHook(() => useHabits())
+    act(() => { result.current.addHabit('Exercise', '🏃') })
+    const id = result.current.habits[0].id
+    act(() => { result.current.deleteHabit(id) })
+    expect(result.current.streaks.find(s => s.habitId === id)).toBeUndefined()
+  })
+
+  it('toggleCompletion creates a DayLog entry when none exists', () => {
+    const { result } = renderHook(() => useHabits())
+    act(() => { result.current.addHabit('Exercise', '🏃') })
+    const id = result.current.habits[0].id
+    act(() => { result.current.toggleCompletion(id) })
+    expect(result.current.logs.length).toBeGreaterThan(0)
+    expect(result.current.logs[0].completedIds).toContain(id)
+  })
+
+  it('streaks are recalculated after toggleCompletion', () => {
+    const { result } = renderHook(() => useHabits())
+    act(() => { result.current.addHabit('Exercise', '🏃') })
+    const id = result.current.habits[0].id
+    expect(result.current.streaks.find(s => s.habitId === id)?.current).toBe(0)
+    act(() => { result.current.toggleCompletion(id) })
+    expect(result.current.streaks.find(s => s.habitId === id)?.current).toBe(1)
+  })
+
+  it('loads initial state from localStorage on mount', () => {
+    const preloaded = {
+      habits: [{ id: 'h99', name: 'Preloaded', icon: '⭐', createdAt: '2026-01-01' }],
+      logs: [],
+      streaks: [],
+      goalPercent: 60,
+    }
+    mockStorage['habit-tracker-state'] = JSON.stringify(preloaded)
+    const { result } = renderHook(() => useHabits())
+    expect(result.current.habits[0].name).toBe('Preloaded')
+  })
 })
