@@ -15,7 +15,8 @@ export function loadState(): AppState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return getDefaultState()
-    return JSON.parse(raw) as AppState
+    const parsed = JSON.parse(raw)
+    return { ...getDefaultState(), ...parsed } as AppState
   } catch {
     return getDefaultState()
   }

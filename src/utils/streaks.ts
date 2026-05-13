@@ -44,7 +44,7 @@ export function calculateOverallStreak(
   const logMap = new Map(logs.map(l => [l.date, l.completedIds]))
 
   const meetsGoal = (dateStr: string): boolean => {
-    const count = logMap.get(dateStr)?.length ?? 0
+    const count = new Set(logMap.get(dateStr) ?? []).size
     return (count / habits.length) * 100 >= goalPercent
   }
 

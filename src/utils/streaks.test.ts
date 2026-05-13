@@ -39,6 +39,15 @@ describe('calculateCurrentStreak', () => {
     ]
     expect(calculateCurrentStreak('h1', logs)).toBe(2)
   })
+
+  it('stops counting when a gap occurs in past history', () => {
+    const logs: DayLog[] = [
+      { date: addDays(today(), -1), completedIds: ['h1'] },
+      // gap at -2
+      { date: addDays(today(), -3), completedIds: ['h1'] },
+    ]
+    expect(calculateCurrentStreak('h1', logs)).toBe(1)
+  })
 })
 
 describe('calculateStreaks', () => {
